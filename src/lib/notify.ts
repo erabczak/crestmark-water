@@ -8,7 +8,8 @@ const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KE
 const from = process.env.EMAIL_FROM || 'Crestmark Water Treatment <onboarding@resend.dev>';
 export const emailConnected = Boolean(resend);
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]);
 
 function layout(title: string, body: string) {
   return `<!doctype html><html><body style="margin:0;background:#F4F7FA;font-family:Helvetica,Arial,sans-serif;color:#0D1B2A">

@@ -25,7 +25,8 @@ export default function ManageBooking({ appt }: { appt: Appt }) {
     }} />;
   }
 
-  const badge = { pending: ['Pending confirmation', 'bg-[#fff4d6] text-[#7a5200]'], confirmed: ['Confirmed', 'bg-[#dff7f0] text-[#05603a]'], cancelled: ['Cancelled', 'bg-[#fde8e8] text-[#912018]'], completed: ['Completed', 'bg-mist text-navy'] }[status] ?? [status, 'bg-mist'];
+  const badges: Record<string, [string, string]> = { pending: ['Pending confirmation', 'bg-[#fff4d6] text-[#7a5200]'], confirmed: ['Confirmed', 'bg-[#dff7f0] text-[#05603a]'], cancelled: ['Cancelled', 'bg-[#fde8e8] text-[#912018]'], completed: ['Completed', 'bg-mist text-navy'] };
+  const badge = badges[status] ?? [status, 'bg-mist'];
   const active = status === 'pending' || status === 'confirmed';
 
   return (

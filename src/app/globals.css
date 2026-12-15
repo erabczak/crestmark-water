@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-white text-ink; font-size: 16px; line-height: 1.6; overflow-x: clip; }
+  :focus-visible { outline: 3px solid #00C7DC; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+@layer components {
+  .input { @apply min-h-[52px] w-full rounded-[3px] border border-[#c9d4df] bg-white px-3.5 py-3 text-base text-ink focus:border-navy focus:outline focus:outline-2 focus:outline-turquoise; }
+  .card { @apply border border-line bg-white p-5 md:p-11; }
+  .err { @apply mt-1.5 text-[13.5px] text-red-700; }
+  .h-form { @apply mb-5 font-display text-[28px] font-light leading-tight; }
+}
